@@ -1,0 +1,20 @@
+{
+ "name": "210FIT Prep Meals",
+ "short_name": "210FIT",
+ "start_url": "/",
+ "display": "browser",
+ "background_color": "#141816",
+ "theme_color": "#141816",
+ "icons": [
+  {
+   "src": "assets/apple-touch-icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "assets/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

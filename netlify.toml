@@ -1,0 +1,42 @@
+# Clean URLs: /menu serves menu.html
+[build]
+  publish = "."
+
+# Old GoDaddy pages -> new pages (keeps Google rankings and old links working)
+[[redirects]]
+  from = "/delivery-info-%26-menu"
+  to = "/menu"
+  status = 301
+[[redirects]]
+  from = "/delivery-info-&-menu"
+  to = "/menu"
+  status = 301
+[[redirects]]
+  from = "/menu-macros"
+  to = "/plans"
+  status = 301
+[[redirects]]
+  from = "/contact-us"
+  to = "/contact"
+  status = 301
+[[redirects]]
+  from = "/bonus-hours"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/privacy"
+  status = 301
+[[redirects]]
+  from = "/terms-and-conditions"
+  to = "/policies"
+  status = 301
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+[[headers]]
+  for = "/assets/settings.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
