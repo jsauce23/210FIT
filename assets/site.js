@@ -133,35 +133,127 @@
     var fb = zm.querySelector(".map-fallback"); if (fb) fb.remove();
   }
 
-  /* text-your-order builder */
-  var ob = $("#order-builder");
-  if (ob) {
-    $$(".stepper", ob).forEach(function (st) {
-      var out = st.querySelector("output"), min = +st.getAttribute("data-min"), max = +st.getAttribute("data-max");
-      st.querySelector("[data-dec]").addEventListener("click", function () { out.value = Math.max(min, +out.value - 1); upd(); });
-      st.querySelector("[data-inc]").addEventListener("click", function () { out.value = Math.min(max, +out.value + 1); upd(); });
-    });
-    var val = function (n) { var el = ob.querySelector('[name="' + n + '"]:checked') || ob.querySelector('[name="' + n + '"]'); return el ? (el.value || el.textContent || "").trim() : ""; };
-    var out = function (n) { var o = ob.querySelector('output[name="' + n + '"]'); return o ? +o.value : 0; };
-    function upd() {
-      var method = val("method"), lines = [
-        ["Plan", val("plan")], ["Meals", out("meals")], ["Breakfasts", out("bfast")],
-        ["Snacks", val("snacks") || "None"], ["Sunday", method],
-        [method === "Delivery" ? "Address" : "Pickup", method === "Delivery" ? (val("address") || "Add your address") : "328 North Park Dr"],
-        ["Name", val("name") || "Add your name"], ["Notes", val("notes") || "None"]
-      ];
-      $("#sum-list").innerHTML = lines.map(function (l) { return "<li><span>" + esc(l[0]) + "</span><strong>" + esc(l[1]) + "</strong></li>"; }).join("");
-      $("#addr-wrap").hidden = method !== "Delivery";
-      var body = "Hi 210FIT! I'd like to order for " + W.label + ":\n" + lines.map(function (l) { return l[0] + ": " + l[1]; }).join("\n");
-      $("#sms-btn").href = "sms:" + S.phone + "?&body=" + encodeURIComponent(body);
-      $("#sms-text").value = body;
+  /* ---------- shop: cart, product pages, checkout ---------- */
+  var P = window.PRODUCTS || [], SH = window.SHOP || { deliveryFee: 0 };
+  var money = function (v) { return "$" + v.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ","); };
+  var byId = function (id) { for (var i = 0; i < P.length; i++) if (P[i].id === id) return P[i]; return null; };
+  var KEY = "210fit-cart", mem = [];
+  function load() { try { var v = JSON.parse(localStorage.getItem(KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return mem; } }
+  function save(c) { mem = c; try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} paint(); }
+  function cart() { return load().filter(function (l) { return byId(l.id) && l.qty > 0; }); }
+  function sub(c) { return c.reduce(function (s, l) { return s + byId(l.id).price * l.qty; }, 0); }
+  function add(id, qty, opt) {
+    var c = cart(), k = id + "|" + (opt || ""), hit = null;
+    c.forEach(function (l) { if (l.id + "|" + (l.opt || "") === k) hit = l; });
+    if (hit) hit.qty = Math.min(50, hit.qty + qty); else c.push({ id: id, qty: qty, opt: opt || "" });
+    save(c); openCart(); toast("Added " + byId(id).name);
+  }
+  function setQty(i, q) { var c = cart(); if (!c[i]) return; if (q <= 0) c.splice(i, 1); else c[i].qty = Math.min(50, q); save(c); }
+  function thumb(p) { return p.img ? '<img src="' + esc(p.img) + '" alt="" loading="lazy" onerror="this.remove()">' : ""; }
+
+  var tEl = $("#toast"), tT;
+  function toast(m) { if (!tEl) return; tEl.textContent = m; tEl.classList.add("on"); clearTimeout(tT); tT = setTimeout(function () { tEl.classList.remove("on"); }, 2200); }
+
+  var drawer = $("#cart"), lastFocus = null;
+  function openCart() { if (!drawer) return; lastFocus = document.activeElement; drawer.hidden = false; requestAnimationFrame(function () { drawer.classList.add("open"); }); var x = drawer.querySelector(".drawer-x"); if (x) x.focus(); }
+  function closeCart() { if (!drawer) return; drawer.classList.remove("open"); setTimeout(function () { drawer.hidden = true; }, 220); if (lastFocus) lastFocus.focus(); }
+  $$("[data-cart-open]").forEach(function (b) { b.addEventListener("click", openCart); });
+  $$("[data-cart-close]").forEach(function (b) { b.addEventListener("click", closeCart); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && drawer && !drawer.hidden) closeCart(); });
+
+  function paint() {
+    var c = cart(), n = c.reduce(function (s, l) { return s + l.qty; }, 0);
+    $$("[data-cart-count]").forEach(function (el) { el.textContent = n; el.hidden = !n; });
+    $$("[data-cart-sub]").forEach(function (el) { el.textContent = money(sub(c)); });
+    var box = $("#cart-lines"), foot = $("#cart-foot");
+    if (box) {
+      box.innerHTML = c.length ? c.map(function (l, i) {
+        var p = byId(l.id);
+        return '<div class="cl"><div class="cl-img">' + thumb(p) + '</div><div class="cl-txt"><strong>' + esc(p.name) + '</strong><span>' + esc([p.sub, l.opt].filter(Boolean).join(", ")) + '</span>' +
+          '<div class="cl-qty"><button type="button" data-q="' + i + '" data-d="-1" aria-label="Decrease ' + esc(p.name) + '">&minus;</button><output>' + l.qty + '</output><button type="button" data-q="' + i + '" data-d="1" aria-label="Increase ' + esc(p.name) + '">+</button>' +
+          '<button type="button" class="cl-rm" data-rm="' + i + '">Remove</button></div></div><div class="cl-price tnum">' + money(p.price * l.qty) + '</div></div>';
+      }).join("") : '<div class="cart-empty"><p>Your cart is empty.</p><a href="order.html" class="btn btn-go">Shop meal plans</a></div>';
+      if (foot) foot.hidden = !c.length;
     }
-    ob.addEventListener("input", upd); ob.addEventListener("change", upd); upd();
-    var cp = $("#copy-order");
-    if (cp) cp.addEventListener("click", function () {
-      var t = $("#sms-text").value;
-      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { cp.textContent = "Copied"; }, function () { $("#sms-text").hidden = false; $("#sms-text").select(); cp.textContent = "Select and copy the text"; });
-      setTimeout(function () { cp.textContent = "Copy order text"; }, 2500);
+    if ($("#co-form")) paintCheckout();
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-q],[data-rm],[data-add]") : null; if (!t) return;
+    if (t.hasAttribute("data-add")) { add(t.getAttribute("data-add"), 1, ""); return; }
+    var c = cart();
+    if (t.hasAttribute("data-rm")) setQty(+t.getAttribute("data-rm"), 0);
+    else { var i = +t.getAttribute("data-q"); if (c[i]) setQty(i, c[i].qty + (+t.getAttribute("data-d"))); }
+  });
+
+  /* steppers (product page) */
+  $$(".stepper").forEach(function (st) {
+    var o = st.querySelector("output"), mn = +st.getAttribute("data-min") || 1, mx = +st.getAttribute("data-max") || 20;
+    st.querySelector("[data-dec]").addEventListener("click", function () { o.value = Math.max(mn, +o.value - 1); });
+    st.querySelector("[data-inc]").addEventListener("click", function () { o.value = Math.min(mx, +o.value + 1); });
+  });
+  var pf = $("[data-product]");
+  if (pf) pf.querySelector("[data-add-form]").addEventListener("click", function () {
+    var op = pf.querySelector('input[name="opt"]:checked');
+    add(pf.getAttribute("data-product"), +pf.querySelector('output[name="qty"]').value, op ? op.value : "");
+  });
+
+  /* the Sunday this order is for */
+  (function () {
+    var n = central(), daysToSun = (7 - n.wd) % 7, past = (n.wd === S.cutoffDay && n.h >= S.cutoffHour) || n.wd === 0;
+    if (n.wd === 0) daysToSun = 7; if (past && n.wd === S.cutoffDay) daysToSun += 7;
+    var d = new Date(Date.now() + daysToSun * 864e5);
+    var lbl = "Sunday, " + d.toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "America/Chicago" });
+    $$("[data-sunday]").forEach(function (el) { el.textContent = lbl; });
+    window.__sunday = lbl;
+  })();
+
+  /* checkout */
+  var form = $("#co-form");
+  function method() { var m = form.querySelector('input[name="method"]:checked'); return m ? m.value : "pickup"; }
+  function totals() {
+    var c = cart(), s = sub(c), del = method() === "delivery";
+    var hasBag = c.some(function (l) { return l.id === SH.thermoBagId; });
+    var bag = del && form.firstdel.checked && !hasBag ? 5 : 0, fee = del ? SH.deliveryFee : 0;
+    return { c: c, s: s, fee: fee, bag: bag, t: s + fee + bag };
+  }
+  function paintCheckout() {
+    var T = totals(), empty = !T.c.length;
+    $("#co-empty").hidden = !empty; $("#co-grid").hidden = empty;
+    $("#co-lines").innerHTML = T.c.map(function (l) {
+      var p = byId(l.id);
+      return '<li><span class="cs-img">' + thumb(p) + '<b>' + l.qty + '</b></span><span class="cs-txt"><strong>' + esc(p.name) + '</strong><em>' + esc([p.sub, l.opt].filter(Boolean).join(", ")) + '</em></span><span class="tnum">' + money(p.price * l.qty) + '</span></li>';
+    }).join("");
+    $$("[data-sub]").forEach(function (el) { el.textContent = money(T.s); });
+    $$("[data-del]").forEach(function (el) { el.textContent = T.fee ? money(T.fee) : "Free"; });
+    $$("[data-bag-row]").forEach(function (el) { el.hidden = !T.bag; });
+    $$("[data-total]").forEach(function (el) { el.textContent = money(T.t); });
+    $$("[data-del-fee]").forEach(function (el) { el.textContent = money(SH.deliveryFee); });
+    $("#addr").hidden = method() !== "delivery";
+  }
+  if (form) {
+    form.addEventListener("change", paintCheckout); form.addEventListener("input", function (e) { if (e.target.name === "zip") e.target.value = e.target.value.replace(/\D/g, ""); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var need = ["first", "last", "email", "phone"].concat(method() === "delivery" ? ["street", "zip"] : []), bad = [];
+      $$("input", form).forEach(function (i) { i.removeAttribute("aria-invalid"); });
+      need.forEach(function (n) { var i = form.elements[n]; if (!i.value.trim() || (n === "email" && !/^\S+@\S+\.\S+$/.test(i.value)) || (n === "zip" && i.value.length !== 5)) { bad.push(i); i.setAttribute("aria-invalid", "true"); } });
+      var err = $("#co-err");
+      if (bad.length) { err.textContent = "Fill in the highlighted fields to place your order."; err.hidden = false; bad[0].focus(); return; }
+      err.hidden = true;
+      var T = totals(), no = "210-" + Math.floor(1000 + Math.random() * 9000), del = method() === "delivery", f = form.elements;
+      var where = del ? "Delivery to " + f.street.value + ", " + f.city.value + " " + f.zip.value + ", between 2:30 and 6:00 PM" : "Curbside pickup at 328 North Park Drive, 1:00 to 2:30 PM";
+      $("#co-main").hidden = true;
+      var done = $("#co-done");
+      done.innerHTML = '<div class="done"><div class="done-mark" aria-hidden="true">&#10003;</div><h1>Order placed</h1>' +
+        '<p class="lede">Thanks, ' + esc(f.first.value) + '. Your order <strong>#' + no + '</strong> is in for <strong>' + esc(window.__sunday) + '</strong>. We\'ll text ' + esc(f.phone.value) + ' when it\'s ready.</p>' +
+        '<p class="demo-note">Demo order. Nothing was charged and no order was sent.</p>' +
+        '<div class="done-grid"><div><h2>' + (del ? "Delivery" : "Pickup") + '</h2><p>' + esc(where) + '</p>' + (f.notes.value ? '<h2>Your notes</h2><p>' + esc(f.notes.value) + '</p>' : "") + '</div>' +
+        '<div class="co-sum"><h2>Order #' + no + '</h2><ul>' + T.c.map(function (l) { var p = byId(l.id); return '<li><span class="cs-txt"><strong>' + l.qty + ' &times; ' + esc(p.name) + '</strong><em>' + esc([p.sub, l.opt].filter(Boolean).join(", ")) + '</em></span><span class="tnum">' + money(p.price * l.qty) + '</span></li>'; }).join("") + '</ul>' +
+        '<dl class="co-tot tnum"><dt>Subtotal</dt><dd>' + money(T.s) + '</dd><dt>Delivery</dt><dd>' + (T.fee ? money(T.fee) : "Free") + '</dd>' + (T.bag ? '<dt>Thermo bag</dt><dd>$5.00</dd>' : "") + '<dt class="grand">Total</dt><dd class="grand">' + money(T.t) + '</dd></dl></div></div>' +
+        '<div class="btns" style="margin-top:28px"><a href="index.html" class="btn btn-go">Back to home</a><a href="menu.html" class="btn btn-ghost">See this week\'s menu</a></div></div>';
+      done.hidden = false; save([]); window.scrollTo(0, 0);
+      var h = done.querySelector("h1"); if (h) { h.tabIndex = -1; h.focus(); }
     });
   }
+  paint();
 })();

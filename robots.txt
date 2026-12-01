@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /thank-you
+Disallow: /checkout
 
 Sitemap: https://210fitprepmeals.com/sitemap.xml
