@@ -23,9 +23,10 @@
   root.className = "fc";
   root.innerHTML =
     '<div class="fc-tease" hidden><button type="button" class="fc-tease-x" aria-label="Dismiss">&times;</button><p><strong>Not sure where to start?</strong> Tell me your goal and I\'ll match you to a plan.</p></div>' +
-    '<button type="button" class="fc-btn" aria-expanded="false" aria-controls="fc-panel">' +
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>' +
-      '<span>Ask the kitchen</span></button>' +
+    '<button type="button" class="fc-btn" aria-expanded="false" aria-controls="fc-panel" aria-label="Chat with 210FIT">' +
+      '<span class="fc-av"><img src="assets/logo.webp" alt="" width="60" height="39"><i></i></span>' +
+      '<span class="fc-lbl"><b>Questions?</b><small>Chat with us</small></span>' +
+      '<svg class="fc-close-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/></svg></button>' +
     '<section class="fc-panel" id="fc-panel" role="dialog" aria-label="210FIT kitchen assistant" hidden>' +
       '<header class="fc-head"><img src="assets/logo.webp" alt="" width="64" height="41"><div><h2>The 210FIT Kitchen</h2><p><i></i>Answers in seconds, any time</p></div>' +
       '<button type="button" class="fc-x" aria-label="Close chat">&times;</button></header>' +
