@@ -25,6 +25,15 @@
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) tg.click(); });
   }
 
+  /* areas dropdown */
+  $$(".nav-dd").forEach(function (d) {
+    var b = d.querySelector(".dd-btn");
+    b.addEventListener("click", function (e) { e.stopPropagation(); var o = d.classList.toggle("open"); b.setAttribute("aria-expanded", o); });
+    d.addEventListener("mouseleave", function () { if (window.innerWidth > 1020) { d.classList.remove("open"); b.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("click", function (e) { if (!d.contains(e.target)) { d.classList.remove("open"); b.setAttribute("aria-expanded", "false"); } });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && d.classList.contains("open")) { d.classList.remove("open"); b.setAttribute("aria-expanded", "false"); b.focus(); } });
+  });
+
   /* weekly menu */
   function ph(m) {
     if (!m.photo) return '<div class="ph noimg"></div>';
