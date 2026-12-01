@@ -639,3 +639,36 @@ input[aria-invalid="true"]{border-color:var(--txred)}
   .fc-panel{position:fixed;inset:0;width:auto;height:auto;border:0;z-index:80}
 }
 @media (prefers-reduced-motion:reduce){.fc-panel,.fc-tease,.fc-m.typing i{animation:none}}
+
+/* ---------- first-order offer popup ---------- */
+.promo{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;opacity:0;transition:opacity .25s}
+.promo.on{opacity:1}
+.promo-bg{position:absolute;inset:0;background:rgba(8,10,9,.78);backdrop-filter:blur(3px)}
+.promo-box{position:relative;width:min(820px,100%);display:grid;grid-template-columns:1fr 1.1fr;background:radial-gradient(60% 70% at 100% 0%,rgba(125,194,66,.16),transparent 65%),linear-gradient(rgba(14,17,15,.25),rgba(14,17,15,.25)),url(concrete.webp) center/cover,var(--black);border:2px solid var(--green);box-shadow:0 30px 90px rgba(0,0,0,.7);transform:translateY(16px) scale(.98);transition:transform .3s ease}
+.promo.on .promo-box{transform:none}
+.promo-img{position:relative;min-height:100%}
+.promo-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.promo-tag{position:absolute;left:0;top:22px;background:#D9362D;color:#fff;font-weight:900;text-transform:uppercase;font-size:.85rem;padding:7px 14px;font-variation-settings:"wdth" 112}
+.promo-body{padding:40px 40px 30px;display:flex;flex-direction:column;align-items:flex-start}
+.promo-logo{width:104px;height:auto;margin-bottom:18px;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5))}
+.promo-body h2{font-size:clamp(1.6rem,3.2vw,2.1rem);line-height:.95;color:#fff;margin:0;-webkit-mask-image:none;mask-image:none}
+.promo-body h2 span{display:block;font-size:2.15em;color:var(--green);line-height:.9;margin-bottom:4px}
+.promo-sub{color:var(--muted);font-size:1rem;line-height:1.5;margin:16px 0 20px}
+.promo-form{display:flex;width:100%}
+.promo-form input{flex:1;min-width:0;background:#F0EFEA;color:var(--black);border:0;font:inherit;font-size:16px;padding:14px}
+.promo-form input:focus{outline:3px solid var(--green);outline-offset:-3px}
+.promo-form button,.promo-go{background:var(--green);color:var(--black);border:0;font:inherit;font-weight:900;text-transform:uppercase;font-size:.95rem;padding:14px 18px;cursor:pointer;font-variation-settings:"wdth" 112;white-space:nowrap;text-decoration:none;display:inline-block}
+.promo-form button:hover,.promo-go:hover{background:var(--green-hi)}
+.promo-err{color:#F2B4AF;font-size:.88rem;min-height:1.2em;margin:8px 0 0}
+.promo-no{background:none;border:0;color:#8E968F;font:inherit;font-size:.85rem;text-decoration:underline;cursor:pointer;padding:6px 0;margin-top:4px}
+.promo-x{position:absolute;top:8px;right:10px;z-index:2;background:rgba(0,0,0,.35);border:0;color:#fff;font-size:1.7rem;line-height:1;width:40px;height:40px;cursor:pointer}
+.promo-code{display:flex;align-items:baseline;gap:14px;margin:18px 0 0;background:transparent;border:2px dashed var(--green);color:#fff;font:inherit;font-size:2.4rem;font-weight:900;letter-spacing:.08em;padding:10px 20px;cursor:pointer;font-variation-settings:"wdth" 120}
+.promo-code small{font-size:.8rem;letter-spacing:0;color:var(--muted);font-weight:600}
+@media (max-width:720px){
+  .promo{align-items:end;padding:0}
+  .promo-box{grid-template-columns:1fr;max-height:92vh;overflow-y:auto;border-width:2px 0 0;transform:translateY(40px)}
+  .promo-img{height:150px;min-height:0}
+  .promo-body{padding:26px 22px calc(22px + env(safe-area-inset-bottom))}
+  .promo-logo{display:none}
+}
+@media (prefers-reduced-motion:reduce){.promo,.promo-box{transition:none}}
