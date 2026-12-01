@@ -440,6 +440,7 @@ html{scroll-padding-top:150px}
 .prod-info h1{font-size:clamp(2rem,4.4vw,3.2rem)}
 .prod-meta{color:var(--green);font-weight:700;margin-top:10px}
 .prod-price{font-variation-settings:"wdth" 125;font-weight:900;font-size:2.4rem;margin:10px 0 12px}
+s.was{color:var(--muted,#8E968F);font-weight:600;font-size:.62em;margin-right:6px;text-decoration-thickness:2px;font-variation-settings:"wdth" 100}
 .inc{list-style:none;display:grid;gap:8px;margin:20px 0 24px}
 .inc li{padding-left:28px;position:relative}
 .inc li:before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;background:var(--green);clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%)}

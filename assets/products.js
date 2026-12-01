@@ -5,7 +5,7 @@ window.PRODUCTS = [
   "cat": "plans",
   "name": "Lean Fit Meals",
   "sub": "5 meals",
-  "price": 55.0,
+  "price": 50.0,
   "img": "https://images.pexels.com/photos/30635720/pexels-photo-30635720.jpeg?auto=compress&cs=tinysrgb&w=900&h=675&fit=crop"
  },
  {
@@ -13,7 +13,7 @@ window.PRODUCTS = [
   "cat": "plans",
   "name": "Lean Fit Weekly Plan",
   "sub": "7 meals",
-  "price": 72.5,
+  "price": 69.95,
   "img": "assets/meals/turkey-quinoa-hash.webp"
  },
  {
@@ -21,7 +21,7 @@ window.PRODUCTS = [
   "cat": "plans",
   "name": "Athletic Fit Meals",
   "sub": "5 meals",
-  "price": 70.0,
+  "price": 65.0,
   "img": "https://images.pexels.com/photos/30635702/pexels-photo-30635702.jpeg?auto=compress&cs=tinysrgb&w=900&h=675&fit=crop"
  },
  {
@@ -37,7 +37,15 @@ window.PRODUCTS = [
   "cat": "plans",
   "name": "Silverback Fit Meals",
   "sub": "5 meals",
-  "price": 85.0,
+  "price": 80.0,
+  "img": "assets/meals/sweet-chili-chicken.webp"
+ },
+ {
+  "id": "silverback-fit-weekly",
+  "cat": "plans",
+  "name": "Silverback Fit Weekly Plan",
+  "sub": "7 meals",
+  "price": 112.0,
   "img": "assets/meals/sweet-chili-chicken.webp"
  },
  {
@@ -53,26 +61,23 @@ window.PRODUCTS = [
   "cat": "plans",
   "name": "Pescatarian Fit Meal Set",
   "sub": "5 meals",
-  "price": 65.0,
-  "est": true,
+  "price": 49.95,
   "img": "https://images.pexels.com/photos/676560/pexels-photo-676560.jpeg?auto=compress&cs=tinysrgb&w=900&h=675&fit=crop"
  },
  {
   "id": "lean-breakfast-combo",
   "cat": "combos",
-  "name": "Lean Fit + Breakfast Combo",
+  "name": "Lean Fit & Breakfast Combo",
   "sub": "10 items",
-  "price": 77.5,
-  "est": true,
+  "price": 70.0,
   "img": "https://images.pexels.com/photos/6995262/pexels-photo-6995262.jpeg?auto=compress&cs=tinysrgb&w=900&h=675&fit=crop"
  },
  {
   "id": "lean-snack-combo",
   "cat": "combos",
-  "name": "Lean Fit + Snack Combo",
+  "name": "Lean Fit & Snack Combo",
   "sub": "10 items",
-  "price": 67.5,
-  "est": true,
+  "price": 70.0,
   "img": "https://images.pexels.com/photos/6995262/pexels-photo-6995262.jpeg?auto=compress&cs=tinysrgb&w=900&h=675&fit=crop"
  },
  {
@@ -80,7 +85,7 @@ window.PRODUCTS = [
   "cat": "combos",
   "name": "Lean Fit Power Combo",
   "sub": "15 items",
-  "price": 90.0,
+  "price": 87.5,
   "img": "https://images.pexels.com/photos/6995262/pexels-photo-6995262.jpeg?auto=compress&cs=tinysrgb&w=900&h=675&fit=crop"
  },
  {
@@ -94,9 +99,25 @@ window.PRODUCTS = [
  {
   "id": "athletic-breakfast-combo",
   "cat": "combos",
-  "name": "Athletic Fit + Breakfast Combo",
+  "name": "Athletic Fit & Breakfast Combo",
   "sub": "10 items",
-  "price": 92.5,
+  "price": 85.0,
+  "img": "https://images.pexels.com/photos/6995262/pexels-photo-6995262.jpeg?auto=compress&cs=tinysrgb&w=900&h=675&fit=crop"
+ },
+ {
+  "id": "athletic-snack-combo",
+  "cat": "combos",
+  "name": "Athletic Fit Fuel & Snack Combo",
+  "sub": "10 items",
+  "price": 82.5,
+  "img": "https://images.pexels.com/photos/6995262/pexels-photo-6995262.jpeg?auto=compress&cs=tinysrgb&w=900&h=675&fit=crop"
+ },
+ {
+  "id": "athletic-power-combo",
+  "cat": "combos",
+  "name": "Athletic Fit Power Combo",
+  "sub": "15 items",
+  "price": 102.5,
   "img": "https://images.pexels.com/photos/6995262/pexels-photo-6995262.jpeg?auto=compress&cs=tinysrgb&w=900&h=675&fit=crop"
  },
  {
@@ -104,8 +125,7 @@ window.PRODUCTS = [
   "cat": "combos",
   "name": "Athletic Fit Power Deluxe",
   "sub": "20 items",
-  "price": 170.0,
-  "est": true,
+  "price": 168.0,
   "img": "https://images.pexels.com/photos/4929677/pexels-photo-4929677.jpeg?auto=compress&cs=tinysrgb&w=900&h=675&fit=crop"
  },
  {
@@ -113,8 +133,24 @@ window.PRODUCTS = [
   "cat": "combos",
   "name": "Silverback Fit Power Deluxe",
   "sub": "20 items",
-  "price": 205.0,
+  "price": 195.0,
   "img": "assets/meals/sweet-chili-chicken.webp"
+ },
+ {
+  "id": "silverback-breakfast-snack",
+  "cat": "combos",
+  "name": "Silverback Fit Breakfast or Snack Combo",
+  "sub": "10 items",
+  "price": 100.0,
+  "img": "assets/meals/sweet-chili-chicken.webp"
+ },
+ {
+  "id": "family-performance",
+  "cat": "combos",
+  "name": "Family Performance System",
+  "sub": "42 items",
+  "price": 272.0,
+  "img": "https://images.pexels.com/photos/4929677/pexels-photo-4929677.jpeg?auto=compress&cs=tinysrgb&w=900&h=675&fit=crop"
  },
  {
   "id": "xl-energy-bites",
