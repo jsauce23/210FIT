@@ -583,6 +583,8 @@ input[aria-invalid="true"]{border-color:var(--txred)}
 
 /* ---------- kitchen assistant (chat) ---------- */
 .fc{position:fixed;right:20px;bottom:20px;z-index:70;font-family:inherit}
+.fc{transition:opacity .35s ease,transform .35s ease}
+.fc.fc-wait{opacity:0;transform:translateY(24px);pointer-events:none;visibility:hidden}
 .fc-btn{display:flex;align-items:center;gap:12px;background:var(--black);color:#fff;border:2px solid var(--green);padding:8px 18px 8px 8px;font:inherit;cursor:pointer;border-radius:999px;box-shadow:0 12px 34px rgba(0,0,0,.55),0 0 0 4px rgba(125,194,66,.15);transition:transform .15s,box-shadow .15s;text-align:left}
 .fc-btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,0,0,.6),0 0 0 6px rgba(125,194,66,.22)}
 .fc-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -648,7 +650,7 @@ input[aria-invalid="true"]{border-color:var(--txred)}
   .fc.on .fc-btn{display:none}
   .fc-panel{position:fixed;inset:0;width:auto;height:auto;border:0;z-index:80}
 }
-@media (prefers-reduced-motion:reduce){.fc-panel,.fc-tease,.fc-m.typing i,.fc-av i{animation:none}}
+@media (prefers-reduced-motion:reduce){.fc-panel,.fc-tease,.fc-m.typing i,.fc-av i{animation:none}.fc{transition:none}}
 
 /* ---------- first-order offer popup ---------- */
 .promo{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:20px;opacity:0;transition:opacity .25s}

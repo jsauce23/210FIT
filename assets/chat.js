@@ -52,7 +52,23 @@
   tease.querySelector(".fc-tease-x").addEventListener("click", function () { tease.hidden = true; try { sessionStorage.setItem("fc-seen", "1"); } catch (e) {} });
   tease.querySelector("p").addEventListener("click", open);
   var seen = false; try { seen = !!sessionStorage.getItem("fc-seen"); } catch (e) {}
-  if (!seen && !/checkout|thank-you/.test(location.pathname)) setTimeout(function () { if (panel.hidden) tease.hidden = false; }, 6000);
+
+  /* show the launcher once the visitor has scrolled about a screen and a half */
+  root.classList.add("fc-wait");
+  function reveal() {
+    if (!root.classList.contains("fc-wait")) return;
+    root.classList.remove("fc-wait");
+    window.removeEventListener("scroll", check);
+    if (!seen && !/checkout|thank-you/.test(location.pathname)) setTimeout(function () { if (panel.hidden) tease.hidden = false; }, 4000);
+  }
+  function check() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    var need = Math.min(innerHeight * 1.5, max * 0.85);
+    if (scrollY >= need) reveal();
+  }
+  window.addEventListener("scroll", check, { passive: true });
+  /* pages too short to scroll that far still get the launcher */
+  setTimeout(function () { if (document.documentElement.scrollHeight - innerHeight < innerHeight * 0.5) reveal(); }, 1500);
 
   /* ---------- messages ---------- */
   function scroll() { log.scrollTop = log.scrollHeight; }
